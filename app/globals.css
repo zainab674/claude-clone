@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The whole palette. Everything else derives from these eight values. */
+:root {
+  --app:#FAF9F5; --sb:#F0EEE6; --sf:#FFFFFF; --sf2:#EDEAE0;
+  --line:#E4E1D8; --tx:#26241F; --mu:#73726D; --ac:#C15F3C;
+}
+.dark {
+  --app:#262624; --sb:#1F1E1D; --sf:#30302E; --sf2:#3D3D39;
+  --line:#3B3A36; --tx:#FAF9F5; --mu:#8F8E8A; --ac:#D97757;
+}
+
+@theme inline {
+  --color-app:var(--app); --color-sb:var(--sb); --color-sf:var(--sf); --color-sf2:var(--sf2);
+  --color-line:var(--line); --color-tx:var(--tx); --color-mu:var(--mu); --color-ac:var(--ac);
+  --font-sans:var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif:var(--font-serif-face), ui-serif, Georgia, serif;
+}
+
+body { background:var(--app); color:var(--tx); font-family:var(--font-sans); }
+textarea, input { field-sizing:content; }
+::selection { background:color-mix(in oklab, var(--ac) 30%, transparent); }
+
+/* Scrollbars — Claude's are thin and only visible against content. */
+.sc { scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+.sc::-webkit-scrollbar { width:6px; height:6px }
+.sc::-webkit-scrollbar-thumb { background:var(--line); border-radius:99px }
+.sc::-webkit-scrollbar-track { background:transparent }
+
+/* Assistant markdown. Hand-rolled instead of @tailwindcss/typography because
+   prose's defaults (wide margins, its own type scale) fight these tokens more
+   than they help — overriding them costs more lines than writing this. */
+.md { font-size:15px; line-height:1.7 }
+.md > * + * { margin-top:.75rem }
+.md h1, .md h2, .md h3 { font-weight:600; margin-top:1.5rem }
+.md h1 { font-size:1.15rem } .md h2 { font-size:1.05rem } .md h3 { font-size:.95rem }
+.md ul { list-style:disc; padding-left:1.15rem } .md ol { list-style:decimal; padding-left:1.15rem }
+.md li::marker { color:var(--mu) } .md li + li { margin-top:.25rem }
+.md a { color:var(--ac); text-decoration:underline; text-underline-offset:2px }
+.md strong { font-weight:600 }
+.md code { font-size:.85em; background:var(--sf2); padding:.1em .35em; border-radius:4px }
+.md pre { background:var(--sb); border:1px solid var(--line); border-radius:10px; padding:.75rem .9rem; overflow-x:auto }
+.md pre code { background:none; padding:0; font-size:12.5px; line-height:1.6 }
+.md table { width:100%; border-collapse:collapse; font-size:13px }
+.md th, .md td { border:1px solid var(--line); padding:.4rem .6rem; text-align:left }
+.md blockquote { border-left:2px solid var(--line); padding-left:.8rem; color:var(--mu) }
+.md hr { border-color:var(--line) }
+
+.caret { display:inline-block; width:7px; height:15px; background:var(--ac); vertical-align:-2px; animation:blink 1s steps(2) infinite }
+@keyframes blink { 50% { opacity:0 } }
+.pop { animation:pop .16s cubic-bezier(.2,.8,.3,1) }
+@keyframes pop { from { opacity:0; transform:translateY(4px) } }
+
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important } }
